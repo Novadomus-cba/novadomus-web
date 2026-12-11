@@ -20,6 +20,7 @@ h1,h2{font-family:Michroma,Arial,sans-serif;font-weight:400;text-transform:upper
 p{margin:0}a{color:var(--gold)}strong{font-weight:600}
 .wrap{max-width:760px;margin:0 auto;padding:0 18px}
 .ui{font-family:Inter,Arial,sans-serif;background:rgba(200,169,110,.14);color:var(--ink);border:1px solid rgba(200,169,110,.45);padding:1px 7px;border-radius:5px;font-weight:600;white-space:nowrap}
+@media(max-width:420px){.ui{white-space:normal}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -66,7 +67,7 @@ p{margin:0}a{color:var(--gold)}strong{font-weight:600}
 <div class="bar" role="region" aria-label="Progreso">
   <div class="wrap">
     <div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div>
-    <p id="count">0 de 12 pasos</p>
+    <p id="count">0 de 13 pasos</p>
     <button class="reset" id="reset" type="button">Empezar de nuevo</button>
   </div>
 </div>
@@ -147,11 +148,39 @@ figcaption{font-size:13px;color:var(--mute);text-align:center;max-width:320px}
       <h3>Abrí Home Assistant</h3>
       <p>Abrí la app de Home Assistant como lo hacés siempre. Si preferís la compu, entrá desde el navegador a la dirección local que te dejamos en la entrega (suele ser <span class="ui" style="white-space:normal;overflow-wrap:anywhere">http://homeassistant.local:8123</span>).</p>
       <p class="tip">Es más cómodo hacerlo desde la compu, porque esta guía y Home Assistant quedan abiertos en pestañas distintas.</p>
+      <p class="stop"><strong>¿La app muestra “No se ha podido conectar con Home Assistant”?</strong> Aunque estés en tu casa, la app está intentando entrar por internet, que es justo lo que está cortado. Se arregla en el paso 3: seguí con ese.</p>
+    </div>
+  </li>
+
+  <li class="step" data-id="urlinterna">
+    <button class="check" type="button" aria-pressed="false" aria-label="Marcar paso 3 como hecho">3</button>
+    <div>
+      <h3>Cargá en la app la dirección de tu casa</h3>
+      <p>Así la app entra directo cuando estás en el WiFi de tu casa, sin pasar por internet. Hacelo aunque la app te funcione: te evita este problema en el futuro.</p>
+      <ul>
+        <li><strong>Si la app muestra el error de conexión:</strong> tocá <span class="ui">Abrir configuración</span>.</li>
+        <li><strong>Si la app funciona:</strong> entrá a <span class="ui">Configuración</span> → <span class="ui">Aplicación complementaria</span> → <span class="ui">Servidores y dispositivos</span>.</li>
+        <li>Tocá el nombre de tu casa (tu servidor) y buscá <span class="ui">URL de conexión interna</span>. Si dice “Sin definir”, tocala.</li>
+        <li>Escribí <span class="ui" style="white-space:normal;overflow-wrap:anywhere">http://homeassistant.local:8123</span> y guardá.</li>
+        <li>Revisá que en <span class="ui">Red doméstica</span> figure el nombre del WiFi de tu casa. Si la app te pide permiso de ubicación, aceptalo: lo usa solo para saber si estás conectado a ese WiFi.</li>
+        <li>Volvé atrás y abrí la app de nuevo.</li>
+      </ul>
+      <figure class="shot">
+        <div class="phone" aria-hidden="true">
+          <div class="hb">← Casa</div>
+          <div class="sec">Información de la conexión</div>
+          <div class="row"><span class="ic"></span><div>URL de Home Assistant<em>Usar Home Assistant Cloud</em></div></div>
+          <div class="row"><span class="ic"></span><div>Red doméstica<em>El WiFi de tu casa</em></div></div>
+          <div class="row hi"><span class="ic"></span><div><strong>URL de conexión interna</strong><em style="overflow-wrap:anywhere">http://homeassistant.local:8123</em></div></div>
+        </div>
+        <figcaption>Ilustración de referencia, en Android. En iPhone las opciones tienen nombres parecidos.</figcaption>
+      </figure>
+      <p class="stop"><strong>¿Sigue sin conectar?</strong> En algunos teléfonos esa dirección no funciona y hace falta la dirección numérica de tu equipo (por ejemplo, http://192.168.1.50:8123). Escribinos y te la pasamos.</p>
     </div>
   </li>
 
   <li class="step" data-id="admin">
-    <button class="check" type="button" aria-pressed="false" aria-label="Marcar paso 3 como hecho">3</button>
+    <button class="check" type="button" aria-pressed="false" aria-label="Marcar paso 4 como hecho">4</button>
     <div>
       <h3>Confirmá que tu usuario puede actualizar</h3>
       <p>Abrí el menú (las tres rayitas arriba a la izquierda) y fijate si aparece la opción <span class="ui">Configuración</span> abajo de todo.</p>
@@ -171,7 +200,7 @@ figcaption{font-size:13px;color:var(--mute);text-align:center;max-width:320px}
   </li>
 
   <li class="step" data-id="version">
-    <button class="check" type="button" aria-pressed="false" aria-label="Marcar paso 4 como hecho">4</button>
+    <button class="check" type="button" aria-pressed="false" aria-label="Marcar paso 5 como hecho">5</button>
     <div>
       <h3>Fijate qué versión tenés</h3>
       <p>Entrá a <span class="ui">Configuración</span> → <span class="ui">Acerca de</span> y buscá el número que aparece junto a <span class="ui">Core</span>. Escribilo acá abajo y te decimos si podés seguir.</p>
@@ -205,7 +234,7 @@ figcaption{font-size:13px;color:var(--mute);text-align:center;max-width:320px}
   </li>
 
   <li class="step" data-id="buscar">
-    <button class="check" type="button" aria-pressed="false" aria-label="Marcar paso 5 como hecho">5</button>
+    <button class="check" type="button" aria-pressed="false" aria-label="Marcar paso 6 como hecho">6</button>
     <div>
       <h3>Buscá la actualización</h3>
       <p>Volvé a <span class="ui">Configuración</span>. Arriba de todo, antes de la lista de opciones, aparecen las actualizaciones pendientes. Buscá la que dice <span class="ui">Home Assistant Core</span> con la versión 2026.12.2 o superior.</p>
@@ -231,7 +260,7 @@ figcaption{font-size:13px;color:var(--mute);text-align:center;max-width:320px}
   </li>
 
   <li class="step" data-id="solocore">
-    <button class="check" type="button" aria-pressed="false" aria-label="Marcar paso 6 como hecho">6</button>
+    <button class="check" type="button" aria-pressed="false" aria-label="Marcar paso 7 como hecho">7</button>
     <div>
       <h3>Tocá solo “Home Assistant Core”</h3>
       <p>Si aparecen otras actualizaciones (Operating System, Supervisor o apps), <strong>dejalas para otro momento</strong>. Hoy solo hace falta Core, y actualizar todo junto suma riesgo sin necesidad.</p>
@@ -239,7 +268,7 @@ figcaption{font-size:13px;color:var(--mute);text-align:center;max-width:320px}
   </li>
 
   <li class="step" data-id="backup">
-    <button class="check" type="button" aria-pressed="false" aria-label="Marcar paso 7 como hecho">7</button>
+    <button class="check" type="button" aria-pressed="false" aria-label="Marcar paso 8 como hecho">8</button>
     <div>
       <h3>Activá la copia de seguridad</h3>
       <p>Se abre una ventana con la versión que tenés y la nueva. Antes de seguir, <strong>activá el interruptor de la copia de seguridad</strong>. Según cómo esté configurado tu equipo, dice algo como “copia de seguridad automática antes de actualizar” o “crear copia de seguridad manual antes de actualizar”.</p>
@@ -263,7 +292,7 @@ figcaption{font-size:13px;color:var(--mute);text-align:center;max-width:320px}
   </li>
 
   <li class="step" data-id="actualizar">
-    <button class="check" type="button" aria-pressed="false" aria-label="Marcar paso 8 como hecho">8</button>
+    <button class="check" type="button" aria-pressed="false" aria-label="Marcar paso 9 como hecho">9</button>
     <div>
       <h3>Tocá “Actualizar” y esperá</h3>
       <p>Primero se hace la copia de seguridad y después la actualización. En total tarda <strong>entre 5 y 20 minutos</strong>. En algún momento la app se va a desconectar y va a mostrar que está conectando: es normal, Home Assistant se está reiniciando.</p>
@@ -286,7 +315,7 @@ figcaption{font-size:13px;color:var(--mute);text-align:center;max-width:320px}
   </li>
 
   <li class="step" data-id="confirmar">
-    <button class="check" type="button" aria-pressed="false" aria-label="Marcar paso 9 como hecho">9</button>
+    <button class="check" type="button" aria-pressed="false" aria-label="Marcar paso 10 como hecho">10</button>
     <div>
       <h3>Confirmá la versión nueva</h3>
       <p>Cuando vuelva a cargar, entrá otra vez a <span class="ui">Configuración</span> → <span class="ui">Acerca de</span>. Junto a <span class="ui">Core</span> tiene que decir <strong>2026.12.2 o un número mayor</strong>.</p>
@@ -295,7 +324,7 @@ figcaption{font-size:13px;color:var(--mute);text-align:center;max-width:320px}
   </li>
 
   <li class="step" data-id="casa">
-    <button class="check" type="button" aria-pressed="false" aria-label="Marcar paso 10 como hecho">10</button>
+    <button class="check" type="button" aria-pressed="false" aria-label="Marcar paso 11 como hecho">11</button>
     <div>
       <h3>Probá que la casa responda</h3>
       <p>Prendé y apagá una luz desde la app, y activá una escena que uses seguido. Si tenés cerradura o cámaras integradas, fijate que se vean bien.</p>
@@ -304,7 +333,7 @@ figcaption{font-size:13px;color:var(--mute);text-align:center;max-width:320px}
   </li>
 
   <li class="step" data-id="remoto">
-    <button class="check" type="button" aria-pressed="false" aria-label="Marcar paso 11 como hecho">11</button>
+    <button class="check" type="button" aria-pressed="false" aria-label="Marcar paso 12 como hecho">12</button>
     <div>
       <h3>Probá el acceso desde afuera</h3>
       <p>En el teléfono, <strong>apagá el WiFi</strong> y dejá solo los datos móviles. Abrí la app de Home Assistant: tiene que conectarse igual que antes.</p>
@@ -313,10 +342,10 @@ figcaption{font-size:13px;color:var(--mute);text-align:center;max-width:320px}
   </li>
 
   <li class="step" data-id="avisar">
-    <button class="check" type="button" aria-pressed="false" aria-label="Marcar paso 12 como hecho">12</button>
+    <button class="check" type="button" aria-pressed="false" aria-label="Marcar paso 13 como hecho">13</button>
     <div>
       <h3>Avisanos que terminaste</h3>
-      <p>Mandanos un WhatsApp para que lo dejemos registrado. El mensaje ya va armado con la versión que escribiste en el paso 4.</p>
+      <p>Mandanos un WhatsApp para que lo dejemos registrado. El mensaje ya va armado con la versión que escribiste en el paso 5.</p>
       <style>
       .wa{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
       .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:8px;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer;border:0}
@@ -347,7 +376,7 @@ figcaption{font-size:13px;color:var(--mute);text-align:center;max-width:320px}
     <h2 id="mal">Si algo sale mal</h2>
     <dl>
       <div><dt>La app no vuelve a cargar</dt><dd>Esperá hasta 30 minutos sin tocar nada. Si sigue igual, escribinos. No desenchufes el equipo.</dd></div>
-      <div><dt>Algo dejó de funcionar</dt><dd>No intentes arreglarlo. Hiciste una copia de seguridad en el paso 7, así que podemos volver atrás. Escribinos.</dd></div>
+      <div><dt>Algo dejó de funcionar</dt><dd>No intentes arreglarlo. Hiciste una copia de seguridad en el paso 8, así que podemos volver atrás. Escribinos.</dd></div>
       <div><dt>No encontrás algún botón de la guía</dt><dd>Las pantallas cambian entre versiones. Mandanos una captura de lo que ves y te guiamos.</dd></div>
     </dl>
     <p style="margin-top:18px">WhatsApp: <a href="https://wa.me/5493518643455" target="_blank" rel="noopener">+54 9 3518 64-3455</a></p>
@@ -400,8 +429,8 @@ function checkVersion() {
   vr.className = 'vr';
   if (!ver.value.trim()) { vr.textContent = ''; return; }
   if (!p) { vr.className = 'vr show no'; vr.textContent = 'No reconocemos ese número. Tiene que tener la forma 2026.12.1.'; return; }
-  if (cmp(p, TARGET) >= 0) { vr.className = 'vr show done'; vr.textContent = 'Ya tenés la versión corregida. No hace falta actualizar: saltá al paso 11 y probá el acceso desde afuera.'; return; }
-  if (cmp(p, MIN_SELF) >= 0) { vr.className = 'vr show ok'; vr.textContent = 'Perfecto, podés seguir con el paso 5.'; return; }
+  if (cmp(p, TARGET) >= 0) { vr.className = 'vr show done'; vr.textContent = 'Ya tenés la versión corregida. No hace falta actualizar: saltá al paso 12 y probá el acceso desde afuera.'; return; }
+  if (cmp(p, MIN_SELF) >= 0) { vr.className = 'vr show ok'; vr.textContent = 'Perfecto, podés seguir con el paso 6.'; return; }
   vr.className = 'vr show no'; vr.textContent = 'Tu instalación está varias versiones atrás. Para no arriesgar nada, frená acá y escribinos: esta actualización la hacemos nosotros.';
 }
 
