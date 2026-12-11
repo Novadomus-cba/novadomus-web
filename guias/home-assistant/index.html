@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actualizá tu Home Assistant — Nova Domus</title>
+<meta name="description" content="Guía paso a paso para clientes de Nova Domus: cómo actualizar Home Assistant a la versión 2026.12.2 desde casa y recuperar el acceso remoto.">
+<meta property="og:title" content="Actualizá tu Home Assistant paso a paso">
+<meta property="og:description" content="Guía con checklist para actualizar Home Assistant a la 2026.12.2 y recuperar el acceso remoto.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nova-domus.com.ar/guias/home-assistant/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0B132B;--nova:#141E61;--ink:#FDFBF0;--soft:#D9DAE3;--mute:#A9ABBE;--gold:#C8A96E;--line:rgba(120,122,145,.4);--ok:#7FD1A8;--warn:#F2B880}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2{font-family:Michroma,Arial,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:1px;margin:0}
+p{margin:0}a{color:var(--gold)}strong{font-weight:600}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+.ui{font-family:Inter,Arial,sans-serif;background:rgba(200,169,110,.14);color:var(--ink);border:1px solid rgba(200,169,110,.45);padding:1px 7px;border-radius:5px;font-weight:600;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:relative;overflow:hidden;padding:30px 0 34px;border-bottom:1px solid var(--line)}
+.tun{position:absolute;border:1.5px solid rgba(200,169,110,.16);pointer-events:none}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.brand img{width:48px;height:48px}
+.brand b{font-family:Michroma,Arial,sans-serif;font-weight:400;letter-spacing:3px;font-size:15px;display:block}
+.brand span{font-size:13px;color:var(--mute)}
+.top h1{font-size:clamp(26px,6vw,40px);line-height:1.2;margin-bottom:16px;max-width:620px}
+.lead{font-size:18px;color:var(--soft);max-width:640px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:22px}
+.facts div{background:var(--nova);padding:14px 16px}
+.facts small{display:block;color:var(--gold);font-size:13px;font-weight:600;margin-bottom:2px}
+</style>
+<header class="top">
+  <div class="tun" style="width:420px;height:420px;top:-150px;right:-150px"></div>
+  <div class="tun" style="width:280px;height:280px;top:-80px;right:-80px;opacity:.7"></div>
+  <div class="wrap" style="position:relative">
+    <div class="brand"><img src="/assets/logo/nova-domus-isologo-color-transparente.svg" alt="Isotipo Nova Domus"><div><b>NOVA DOMUS</b><span>Del cable a la app</span></div></div>
+    <h1>Actualizá tu Home Assistant paso a paso</h1>
+    <p class="lead">Nabu Casa cortó el acceso remoto a las instalaciones con Home Assistant 2026.12.1 o anterior por una falla de seguridad. Con esta guía lo actualizás desde tu casa en unos 30 minutos. Andá tildando cada paso a medida que lo hacés.</p>
+    <p style="margin-top:10px;font-size:14px;color:var(--mute)">Guía actualizada al 11 de diciembre de 2026.</p>
+    <div class="facts">
+      <div><small>Qué tenés que instalar</small>Home Assistant Core 2026.12.2 o superior</div>
+      <div><small>Cuánto tarda</small>Entre 15 y 30 minutos</div>
+      <div><small>Desde dónde</small>Tu casa, conectado al WiFi</div>
+    </div>
+  </div>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:rgba(11,19,43,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.bar .wrap{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px}
+.track{flex:1;height:8px;background:var(--nova);border-radius:4px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--gold);transition:width .3s}
+.bar p{font-size:14px;color:var(--soft);white-space:nowrap}
+.reset{background:none;border:1px solid var(--line);color:var(--mute);font:inherit;font-size:13px;padding:8px 12px;border-radius:6px;cursor:pointer;min-height:40px}
+.reset:focus-visible,.check:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+<div class="bar" role="region" aria-label="Progreso">
+  <div class="wrap">
+    <div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div>
+    <p id="count">0 de 12 pasos</p>
+    <button class="reset" id="reset" type="button">Empezar de nuevo</button>
+  </div>
+</div>
+
+<style>
+.warnbox{margin:26px 0 8px;border:1px solid rgba(242,184,128,.5);background:rgba(242,184,128,.08);padding:16px 18px}
+.warnbox h2{font-size:15px;color:var(--warn);margin-bottom:10px}
+.warnbox ul{margin:0;padding-left:20px;color:var(--soft)}
+.warnbox li{margin:4px 0}
+</style>
+<div class="wrap">
+  <section class="warnbox" aria-labelledby="antes">
+    <h2 id="antes">Antes de empezar</h2>
+    <ul>
+      <li>Hacelo <strong>solo si estás en tu casa</strong>, con el teléfono o la compu conectados al WiFi de la casa.</li>
+      <li>Actualizá <strong>únicamente Home Assistant Core</strong>. No toques el sistema operativo, el Supervisor ni las apps (complementos).</li>
+      <li>Durante la actualización <strong>no desenchufes ni reinicies</strong> el equipo de Home Assistant ni el router.</li>
+      <li>Si en algún paso algo no coincide con lo que ves, frená y escribinos. No pasa nada por esperar.</li>
+    </ul>
+  </section>
+</div>
+
+<style>
+.steps{list-style:none;margin:0;padding:18px 0 10px;display:flex;flex-direction:column;gap:14px}
+.step{background:var(--nova);padding:18px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;transition:opacity .2s}
+.step.done{opacity:.62}
+.check{width:48px;height:48px;border-radius:50%;border:2px solid var(--gold);background:transparent;color:var(--bg);cursor:pointer;display:grid;place-items:center;font:600 15px Inter,sans-serif;color:var(--gold)}
+.step.done .check{background:var(--gold);color:var(--bg)}
+.step h3{margin:6px 0 8px;font-size:19px;font-weight:600;line-height:1.3}
+.step p,.step li{color:var(--soft)}
+.step ul{margin:8px 0 0;padding-left:20px}
+.step li{margin:3px 0}
+.tip{margin-top:10px;font-size:15px;color:var(--mute)}
+.stop{margin-top:12px;border-left:3px solid var(--warn);padding:8px 12px;background:rgba(242,184,128,.08);font-size:15px;color:var(--soft)}
+</style>
+
+<style>
+.shot{margin:16px 0 0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.phone{width:min(270px,100%);background:#f5f6f8;color:#1c1c1e;border-radius:22px;border:6px solid #050914;overflow:hidden;font:13px/1.35 Inter,Arial,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.hb{display:flex;align-items:center;gap:10px;padding:12px 12px;background:#fff;border-bottom:1px solid #e3e5ea;font-weight:600;font-size:14px}
+.hb i{width:16px;height:2px;background:#444;box-shadow:0 5px 0 #444,0 -5px 0 #444;display:inline-block;margin:0 2px}
+.hb .dots{margin-left:auto;letter-spacing:1px;color:#444;font-weight:700}
+.row{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#fff;border-bottom:1px solid #eef0f3}
+.ic{width:26px;height:26px;border-radius:7px;background:#e3eefb;flex:none}
+.row em{font-style:normal;color:#6b7280;font-size:11.5px;display:block}
+.sec{padding:8px 12px 4px;font-size:11px;color:#6b7280;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.hi{outline:3px solid var(--gold);outline-offset:-3px;position:relative}
+.side{display:grid;grid-template-columns:1fr;background:#fff}
+.dlg{margin:14px 10px;background:#fff;border-radius:14px;padding:14px;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+.dlg b{display:block;font-size:14px;margin-bottom:8px}
+.kv{display:flex;justify-content:space-between;padding:4px 0;color:#374151;font-size:12px}
+.tog{display:flex;align-items:center;gap:10px;padding:10px 6px;margin:8px -6px;font-size:12px}
+.sw{width:34px;height:20px;border-radius:10px;background:#03a9f4;position:relative;flex:none}
+.sw::after{content:"";position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+.btns{display:flex;justify-content:flex-end;gap:16px;margin-top:8px;font-weight:600;font-size:12.5px;color:#03a9f4}
+.btns span{padding:6px 8px}
+.dim{background:rgba(0,0,0,.35);padding:30px 0}
+.spin{width:34px;height:34px;border-radius:50%;border:4px solid #dbe4ee;border-top-color:#03a9f4;margin:40px auto 14px;animation:r 1s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+figcaption{font-size:13px;color:var(--mute);text-align:center;max-width:320px}
+</style>
+
+<div class="wrap">
+<ol class="steps" id="steps">
+
+  <li class="step" data-id="wifi">
+    <button class="check" type="button" aria-pressed="false" aria-label="Marcar paso 1 como hecho">1</button>
+    <div>
+      <h3>Conectate al WiFi de tu casa</h3>
+      <p>El acceso desde afuera está cortado, así que solo vas a poder entrar desde la red de tu casa. Revisá que el teléfono o la compu digan que están conectados al WiFi de tu casa, no a los datos móviles.</p>
+      <p class="tip">Si tenés varias redes (por ejemplo, una de invitados), usá la principal.</p>
+    </div>
+  </li>
+
+  <li class="step" data-id="abrir">
+    <button class="check" type="button" aria-pressed="false" aria-label="Marcar paso 2 como hecho">2</button>
+    <div>
+      <h3>Abrí Home Assistant</h3>
+      <p>Abrí la app de Home Assistant como lo hacés siempre. Si preferís la compu, entrá desde el navegador a la dirección local que te dejamos en la entrega (suele ser <span class="ui" style="white-space:normal;overflow-wrap:anywhere">http://homeassistant.local:8123</span>).</p>
+      <p class="tip">Es más cómodo hacerlo desde la compu, porque esta guía y Home Assistant quedan abiertos en pestañas distintas.</p>
+    </div>
+  </li>
+
+  <li class="step" data-id="admin">
+    <button class="check" type="button" aria-pressed="false" aria-label="Marcar paso 3 como hecho">3</button>
+    <div>
+      <h3>Confirmá que tu usuario puede actualizar</h3>
+      <p>Abrí el menú (las tres rayitas arriba a la izquierda) y fijate si aparece la opción <span class="ui">Configuración</span> abajo de todo.</p>
+      <figure class="shot">
+        <div class="phone" aria-hidden="true">
+          <div class="hb"><i></i>Menú</div>
+          <div class="row"><span class="ic"></span>Inicio</div>
+          <div class="row"><span class="ic"></span>Energía</div>
+          <div class="row"><span class="ic"></span>Mapa</div>
+          <div class="row"><span class="ic"></span>Historial</div>
+          <div class="row hi"><span class="ic"></span><strong>Configuración</strong></div>
+        </div>
+        <figcaption>Ilustración de referencia. Tu pantalla puede tener otros ítems u otro orden.</figcaption>
+      </figure>
+      <p class="stop"><strong>¿No ves “Configuración”?</strong> Tu usuario no es administrador y no va a poder actualizar. Frená acá y escribinos: lo hacemos nosotros.</p>
+    </div>
+  </li>
+
+  <li class="step" data-id="version">
+    <button class="check" type="button" aria-pressed="false" aria-label="Marcar paso 4 como hecho">4</button>
+    <div>
+      <h3>Fijate qué versión tenés</h3>
+      <p>Entrá a <span class="ui">Configuración</span> → <span class="ui">Acerca de</span> y buscá el número que aparece junto a <span class="ui">Core</span>. Escribilo acá abajo y te decimos si podés seguir.</p>
+      <figure class="shot">
+        <div class="phone" aria-hidden="true">
+          <div class="hb"><i></i>Acerca de</div>
+          <div class="row" style="padding:14px 12px"><strong>Home Assistant</strong></div>
+          <div class="row hi"><span style="flex:1">Core</span><strong>2026.12.1</strong></div>
+          <div class="row"><span style="flex:1">Supervisor</span><span style="color:#6b7280">2026.11.0</span></div>
+          <div class="row"><span style="flex:1">Operating System</span><span style="color:#6b7280">18.5</span></div>
+          <div class="row"><span style="flex:1">Frontend</span><span style="color:#6b7280">20261125.4</span></div>
+        </div>
+        <figcaption>Ilustración de referencia. Los números son de ejemplo; mirá los tuyos.</figcaption>
+      </figure>
+      <style>
+      .vc{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+      .vc label{display:block;width:100%;font-size:14px;color:var(--soft)}
+      .vc input{flex:1 1 180px;min-height:48px;font:16px Inter,sans-serif;padding:10px 12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px}
+      .vr{margin-top:12px;padding:12px 14px;font-size:15px;display:none}
+      .vr.show{display:block}
+      .vr.ok{background:rgba(127,209,168,.1);border-left:3px solid var(--ok)}
+      .vr.done{background:rgba(127,209,168,.1);border-left:3px solid var(--ok)}
+      .vr.no{background:rgba(242,184,128,.1);border-left:3px solid var(--warn)}
+      </style>
+      <div class="vc">
+        <label for="ver">Versión de Core (por ejemplo 2026.12.1)</label>
+        <input id="ver" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="2026.12.1">
+      </div>
+      <div class="vr" id="vr" role="status" aria-live="polite"></div>
+    </div>
+  </li>
+
+  <li class="step" data-id="buscar">
+    <button class="check" type="button" aria-pressed="false" aria-label="Marcar paso 5 como hecho">5</button>
+    <div>
+      <h3>Buscá la actualización</h3>
+      <p>Volvé a <span class="ui">Configuración</span>. Arriba de todo, antes de la lista de opciones, aparecen las actualizaciones pendientes. Buscá la que dice <span class="ui">Home Assistant Core</span> con la versión 2026.12.2 o superior.</p>
+      <figure class="shot">
+        <div class="phone" aria-hidden="true">
+          <div class="hb"><i></i>Configuración<span class="dots">⋮</span></div>
+          <div class="sec">Actualizaciones</div>
+          <div class="row hi"><span class="ic" style="background:#dbeefe"></span><div><strong>Home Assistant Core 2026.12.2</strong><em>Nueva versión disponible</em></div></div>
+          <div class="row"><span class="ic" style="background:#eee"></span><div>Home Assistant Operating System<em style="color:#8a6a2c;font-weight:600">← esta no, dejala para otro momento</em></div></div>
+          <div class="sec">Opciones</div>
+          <div class="row"><span class="ic"></span>Home Assistant Link</div>
+          <div class="row"><span class="ic"></span>Dispositivos y servicios</div>
+          <div class="row"><span class="ic"></span>Sistema</div>
+        </div>
+        <figcaption>Ilustración de referencia. Puede que veas una sola actualización o varias.</figcaption>
+      </figure>
+      <p style="margin-top:12px"><strong>¿No aparece?</strong></p>
+      <ul>
+        <li>Tocá los tres puntitos <span class="ui">⋮</span> arriba a la derecha y elegí <span class="ui">Buscar actualizaciones</span>. Esperá unos segundos.</li>
+        <li>O entrá a <span class="ui">Configuración</span> → <span class="ui">Sistema</span> → <span class="ui">Actualizaciones</span>.</li>
+      </ul>
+    </div>
+  </li>
+
+  <li class="step" data-id="solocore">
+    <button class="check" type="button" aria-pressed="false" aria-label="Marcar paso 6 como hecho">6</button>
+    <div>
+      <h3>Tocá solo “Home Assistant Core”</h3>
+      <p>Si aparecen otras actualizaciones (Operating System, Supervisor o apps), <strong>dejalas para otro momento</strong>. Hoy solo hace falta Core, y actualizar todo junto suma riesgo sin necesidad.</p>
+    </div>
+  </li>
+
+  <li class="step" data-id="backup">
+    <button class="check" type="button" aria-pressed="false" aria-label="Marcar paso 7 como hecho">7</button>
+    <div>
+      <h3>Activá la copia de seguridad</h3>
+      <p>Se abre una ventana con la versión que tenés y la nueva. Antes de seguir, <strong>activá el interruptor de la copia de seguridad</strong>. Según cómo esté configurado tu equipo, dice algo como “copia de seguridad automática antes de actualizar” o “crear copia de seguridad manual antes de actualizar”.</p>
+      <figure class="shot">
+        <div class="phone" aria-hidden="true">
+          <div class="hb"><i></i>Configuración</div>
+          <div class="dim">
+            <div class="dlg">
+              <b>Home Assistant Core</b>
+              <div class="kv"><span>Versión instalada</span><span>2026.12.1</span></div>
+              <div class="kv"><span>Última versión</span><strong>2026.12.2</strong></div>
+              <div class="tog hi"><span class="sw"></span>Copia de seguridad antes de actualizar</div>
+              <div class="btns"><span style="color:#6b7280">Omitir</span><span>Actualizar</span></div>
+            </div>
+          </div>
+        </div>
+        <figcaption>Ilustración de referencia. El texto exacto del interruptor puede variar.</figcaption>
+      </figure>
+      <p class="tip">Si la ventana no tiene ningún interruptor de copia de seguridad, no sigas: escribinos y lo vemos con vos.</p>
+    </div>
+  </li>
+
+  <li class="step" data-id="actualizar">
+    <button class="check" type="button" aria-pressed="false" aria-label="Marcar paso 8 como hecho">8</button>
+    <div>
+      <h3>Tocá “Actualizar” y esperá</h3>
+      <p>Primero se hace la copia de seguridad y después la actualización. En total tarda <strong>entre 5 y 20 minutos</strong>. En algún momento la app se va a desconectar y va a mostrar que está conectando: es normal, Home Assistant se está reiniciando.</p>
+      <figure class="shot">
+        <div class="phone" aria-hidden="true">
+          <div class="hb"><i></i>Home Assistant</div>
+          <div style="background:#fff;padding-bottom:40px;text-align:center">
+            <div class="spin"></div>
+            <strong>Conectando con Home Assistant…</strong>
+                      </div>
+        </div>
+        <figcaption>Ilustración de referencia. El mensaje puede ser otro.</figcaption>
+      </figure>
+      <ul>
+        <li>No cierres la app ni apagues el teléfono o la compu.</li>
+        <li><strong>No desenchufes</strong> el equipo de Home Assistant ni el router.</li>
+        <li>Si a los 30 minutos sigue sin volver, escribinos.</li>
+      </ul>
+    </div>
+  </li>
+
+  <li class="step" data-id="confirmar">
+    <button class="check" type="button" aria-pressed="false" aria-label="Marcar paso 9 como hecho">9</button>
+    <div>
+      <h3>Confirmá la versión nueva</h3>
+      <p>Cuando vuelva a cargar, entrá otra vez a <span class="ui">Configuración</span> → <span class="ui">Acerca de</span>. Junto a <span class="ui">Core</span> tiene que decir <strong>2026.12.2 o un número mayor</strong>.</p>
+      <p class="tip">Si sigue diciendo la versión vieja, esperá unos minutos más y volvé a mirar. Si no cambia, escribinos.</p>
+    </div>
+  </li>
+
+  <li class="step" data-id="casa">
+    <button class="check" type="button" aria-pressed="false" aria-label="Marcar paso 10 como hecho">10</button>
+    <div>
+      <h3>Probá que la casa responda</h3>
+      <p>Prendé y apagá una luz desde la app, y activá una escena que uses seguido. Si tenés cerradura o cámaras integradas, fijate que se vean bien.</p>
+      <p class="tip">Si algún dispositivo aparece como “no disponible”, esperá 5 minutos: algunos tardan en reconectarse después del reinicio.</p>
+    </div>
+  </li>
+
+  <li class="step" data-id="remoto">
+    <button class="check" type="button" aria-pressed="false" aria-label="Marcar paso 11 como hecho">11</button>
+    <div>
+      <h3>Probá el acceso desde afuera</h3>
+      <p>En el teléfono, <strong>apagá el WiFi</strong> y dejá solo los datos móviles. Abrí la app de Home Assistant: tiene que conectarse igual que antes.</p>
+      <p class="tip">El acceso remoto puede tardar unos minutos en volver. Si no conecta, volvé al WiFi y fijate en <span class="ui">Configuración</span> → <span class="ui">Home Assistant Link</span> que el acceso remoto figure activado. Si a los 15 minutos sigue sin conectar, escribinos y lo resolvemos. Al terminar, volvé a prender el WiFi.</p>
+    </div>
+  </li>
+
+  <li class="step" data-id="avisar">
+    <button class="check" type="button" aria-pressed="false" aria-label="Marcar paso 12 como hecho">12</button>
+    <div>
+      <h3>Avisanos que terminaste</h3>
+      <p>Mandanos un WhatsApp para que lo dejemos registrado. El mensaje ya va armado con la versión que escribiste en el paso 4.</p>
+      <style>
+      .wa{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+      .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:8px;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer;border:0}
+      .btn.g{background:var(--gold);color:var(--bg)}
+      .btn.o{background:transparent;color:var(--ink);border:1px solid var(--line)}
+      </style>
+      <div class="wa">
+        <a class="btn g" id="waOk" href="https://wa.me/5493518643455" target="_blank" rel="noopener">Terminé y anda todo</a>
+        <a class="btn o" id="waHelp" href="https://wa.me/5493518643455" target="_blank" rel="noopener">Tuve un problema</a>
+      </div>
+      <p class="tip">WhatsApp de Nova Domus: +54 9 3518 64-3455</p>
+    </div>
+  </li>
+</ol>
+</div>
+
+<style>
+.help{border-top:1px solid var(--line);margin-top:22px;padding:26px 0 40px}
+.help h2{font-size:17px;margin-bottom:14px}
+.help dl{margin:0;display:grid;gap:12px}
+.help dt{font-weight:600}
+.help dd{margin:2px 0 0;color:var(--soft)}
+.foot{display:flex;align-items:center;gap:12px;margin-top:28px;color:var(--mute);font-size:14px}
+.foot img{width:48px;height:48px}
+</style>
+<div class="wrap">
+  <section class="help" aria-labelledby="mal">
+    <h2 id="mal">Si algo sale mal</h2>
+    <dl>
+      <div><dt>La app no vuelve a cargar</dt><dd>Esperá hasta 30 minutos sin tocar nada. Si sigue igual, escribinos. No desenchufes el equipo.</dd></div>
+      <div><dt>Algo dejó de funcionar</dt><dd>No intentes arreglarlo. Hiciste una copia de seguridad en el paso 7, así que podemos volver atrás. Escribinos.</dd></div>
+      <div><dt>No encontrás algún botón de la guía</dt><dd>Las pantallas cambian entre versiones. Mandanos una captura de lo que ves y te guiamos.</dd></div>
+    </dl>
+    <p style="margin-top:18px">WhatsApp: <a href="https://wa.me/5493518643455" target="_blank" rel="noopener">+54 9 3518 64-3455</a></p>
+    <div class="foot"><img src="/assets/logo/nova-domus-isologo-color-transparente.svg" alt=""><span>Nova Domus · Queda funcionando y documentado.</span></div>
+  </section>
+</div>
+
+<script>
+{
+const KEY = 'nd-ha-update-v1';
+const TARGET = [2026, 12, 2];
+const MIN_SELF = [2026, 11, 0];
+const WA = 'https://wa.me/5493518643455?text=';
+
+const steps = [...document.querySelectorAll('.step')];
+const fill = document.getElementById('fill');
+const count = document.getElementById('count');
+const ver = document.getElementById('ver');
+const vr = document.getElementById('vr');
+const waOk = document.getElementById('waOk');
+const waHelp = document.getElementById('waHelp');
+
+let state = { done: {}, ver: '' };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) state = { done: s.done || {}, ver: s.ver || '' }; } catch (e) {}
+
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+
+const cmp = (a, b) => { for (let i = 0; i < 3; i++) { if ((a[i] || 0) !== (b[i] || 0)) return (a[i] || 0) - (b[i] || 0); } return 0; };
+const parse = (txt) => { const m = String(txt).match(/(20\d{2})\s*[.,]\s*(\d{1,2})(?:\s*[.,]\s*(\d{1,2}))?/); return m ? [+m[1], +m[2], +(m[3] || 0)] : null; };
+
+function render() {
+  let n = 0;
+  for (const s of steps) {
+    const on = !!state.done[s.dataset.id];
+    s.classList.toggle('done', on);
+    const b = s.querySelector('.check');
+    b.setAttribute('aria-pressed', on);
+    b.textContent = on ? '✓' : String(steps.indexOf(s) + 1);
+    if (on) n++;
+  }
+  fill.style.width = (n / steps.length * 100) + '%';
+  count.textContent = n + ' de ' + steps.length + ' pasos';
+  const v = state.ver ? ' (versión anterior: ' + state.ver + ')' : '';
+  waOk.href = WA + encodeURIComponent('Hola, soy cliente de Nova Domus. Actualicé Home Assistant a la 2026.12.2 o superior' + v + ' y anda todo, también desde afuera.');
+  waHelp.href = WA + encodeURIComponent('Hola, soy cliente de Nova Domus. Estoy actualizando Home Assistant' + v + ' y tuve un problema en el paso: ');
+}
+
+function checkVersion() {
+  const p = parse(ver.value);
+  vr.className = 'vr';
+  if (!ver.value.trim()) { vr.textContent = ''; return; }
+  if (!p) { vr.className = 'vr show no'; vr.textContent = 'No reconocemos ese número. Tiene que tener la forma 2026.12.1.'; return; }
+  if (cmp(p, TARGET) >= 0) { vr.className = 'vr show done'; vr.textContent = 'Ya tenés la versión corregida. No hace falta actualizar: saltá al paso 11 y probá el acceso desde afuera.'; return; }
+  if (cmp(p, MIN_SELF) >= 0) { vr.className = 'vr show ok'; vr.textContent = 'Perfecto, podés seguir con el paso 5.'; return; }
+  vr.className = 'vr show no'; vr.textContent = 'Tu instalación está varias versiones atrás. Para no arriesgar nada, frená acá y escribinos: esta actualización la hacemos nosotros.';
+}
+
+for (const s of steps) {
+  s.querySelector('.check').addEventListener('click', () => {
+    const id = s.dataset.id;
+    if (state.done[id]) delete state.done[id]; else state.done[id] = true;
+    save(); render();
+  });
+}
+ver.addEventListener('input', () => { state.ver = ver.value.trim(); save(); checkVersion(); render(); });
+document.getElementById('reset').addEventListener('click', () => { state = { done: {}, ver: '' }; ver.value = ''; save(); checkVersion(); render(); window.scrollTo({ top: 0 }); });
+
+ver.value = state.ver;
+checkVersion();
+render();
+}
+</script>
+</body>
+</html>
